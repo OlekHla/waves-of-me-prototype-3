@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://br58esrb0erjd"]
+
+[ext_resource type="Material" uid="uid://buvkrdalakk7c" path="res://Materials/Placeholders/water_active.tres" id="1_7uxfa"]
+[ext_resource type="Material" uid="uid://cmxyiyrm58wg1" path="res://Materials/Placeholders/water_rest.tres" id="2_p8yil"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ssrhv"]
+radius = 0.1
+height = 0.2
+
+[node name="Debug" type="Node3D" unique_id=1142935798]
+
+[node name="VisualActive" type="CSGMesh3D" parent="." unique_id=693173763]
+visible = false
+mesh = SubResource("SphereMesh_ssrhv")
+material = ExtResource("1_7uxfa")
+
+[node name="VisualRest" type="CSGMesh3D" parent="." unique_id=511183033]
+mesh = SubResource("SphereMesh_ssrhv")
+material = ExtResource("2_p8yil")
