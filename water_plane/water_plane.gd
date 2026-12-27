@@ -120,13 +120,7 @@ func _process(delta: float) -> void:
 			return
 
 		var reported_count: int = bytes.decode_u32(0)
-		print(reported_count)
 		
-		#var hit_count: int = min(reported_count, 1024)
-	
-	#	print("bytes: ", bytes.size(),
-	#  " reported count: ", bytes.decode_u32(0),
-	#  " required bytes: ", 8 + max_hits * 8)
 		var space_state := world_3d.direct_space_state
 		for i in range(reported_count):
 			var offset := 16 + i * 32
@@ -142,12 +136,7 @@ func _process(delta: float) -> void:
 			if(!result.is_empty()):
 				for target in result:
 					#Diving by (texture_size / surface_size) cuz otherwise with higher densities (higher pixel res on smaller seas) the velocity would stack and reach absurd values
-					print(pixel_velocity)
-					#print(pixel_velocity / (texture_size.x / surface_size.x))
 					target.collider.apply_impulse(pixel_velocity / (texture_size.x / surface_size.x), world_position - target.collider.position)
-			
-		#rd.buffer_clear(buffer_rds[0], 0, bytes.size())
-		#print(rd.buffer_get_data(buffer_rds[0]).size())
 	
 	# If tool is enabled, ignore mouse input.
 	if Engine.is_editor_hint():
@@ -206,7 +195,6 @@ func _create_uniform_set(texture_rd: RID, uniform_set: int) -> RID:
 	uniform.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE
 	uniform.binding = 0
 	uniform.add_id(texture_rd)
-#banana
 	return rd.uniform_set_create([uniform], shader, uniform_set)
 
 
@@ -259,7 +247,6 @@ func _initialize_compute_code(init_with_texture_size: Vector2i) -> void:
 	buffer_uniform.binding = 1
 	buffer_uniform.add_id(buffer_rds[0])
 	buffer_sets[0] = rd.uniform_set_create([buffer_uniform], shader, 3)
-	#banana
 
 
 func _render_process(with_next_texture: int, wave_point: Vector4, wave_velocity: Vector2, tex_size: Vector2i, p_damp: float) -> void:
@@ -299,7 +286,6 @@ func _render_process(with_next_texture: int, wave_point: Vector4, wave_velocity:
 
 	
 	rd.buffer_clear(buffer_rds[0], 0, 4)
-	#rd.buffer_clear(buffer_rds[0],0, 8 + 1024*8)
 
 	# Run our compute shader.
 	var compute_list := rd.compute_list_begin()
@@ -327,6 +313,7 @@ func _free_compute_resources() -> void:
 	for i in 9:
 		if texture_sets[i] and texture_sets[i].is_valid():
 			rd.free_rid(texture_sets[i])
+	rd.free_rid(buffer_sets[0])
 
 	#if shader:
 	#	rd.free_rid(shader)
