@@ -22,7 +22,7 @@ extends Area3D
 @export var texture_size: Vector2i = Vector2i(512, 512)
 @export var surface_size: Vector2 = Vector2(5, 5) #Real in-world size of the surface (you can measure with the ruler tool or collisionshapes)
 @export_range(1.0, 10.0, 0.1) var damp: float = 1.0
-@export var terminal_velocity: float = 10
+@export var terminal_velocity: float = 10000
 
 var t := 0.0
 var max_t := 0.1
@@ -100,8 +100,9 @@ func _check_mouse_pos() -> void:
 		add_wave_point.y = clamp(pos.z / 5.0, -0.5, 0.5) * texture_size.y + 0.5 * texture_size.y
 		# We have w left over so we use it to indicate mouse is over our water plane.
 		add_wave_point.w = 1.0
-		add_wave_velocity.x = clamp(mouse_pos.x - previous_mouse_pos.x, -terminal_velocity, terminal_velocity)
-		add_wave_velocity.y = clamp(mouse_pos.y - previous_mouse_pos.y, -terminal_velocity, terminal_velocity)
+		add_wave_velocity.x = clamp(mouse_pos.x - previous_mouse_pos.x, -terminal_velocity, terminal_velocity) * 1000
+		add_wave_velocity.y = clamp(mouse_pos.y - previous_mouse_pos.y, -terminal_velocity, terminal_velocity) * 1000
+		previous_mouse_pos = mouse_pos
 	else:
 		add_wave_point.x = 0.0
 		add_wave_point.y = 0.0
@@ -131,11 +132,15 @@ func _process(delta: float) -> void:
 			var y := bytes.decode_u32(offset + 4)
 
 			var pixel_velocity := Vector3(bytes.decode_float(offset + 16), bytes.decode_float(offset + 20), bytes.decode_float(offset + 24))
-			var world_position: Vector3 = position + Vector3((surface_size.x / texture_size.x) * x, 0, (surface_size.y / texture_size.y) * y)
+			
+			pixel_velocity -= Vector3(127, 0, 127)
+			var world_position: Vector3 = position + Vector3((surface_size.x / texture_size.x) * x, 0, (surface_size.y / texture_size.y) * y) - Vector3(surface_size.x/2, 0, surface_size.y/2)
+			physics_query_params.position = world_position
 			var result := space_state.intersect_point(physics_query_params)
 			if(!result.is_empty()):
 				for target in result:
 					#Diving by (texture_size / surface_size) cuz otherwise with higher densities (higher pixel res on smaller seas) the velocity would stack and reach absurd values
+					#target.collider.apply_force(pixel_velocity / (texture_size.x / surface_size.x), world_position - target.collider.position)
 					target.collider.apply_impulse(pixel_velocity / (texture_size.x / surface_size.x), world_position - target.collider.position)
 	
 	# If tool is enabled, ignore mouse input.
@@ -208,7 +213,7 @@ func _initialize_compute_code(init_with_texture_size: Vector2i) -> void:
 	var shader_spirv: RDShaderSPIRV = shader_file.get_spirv()
 	shader = rd.shader_create_from_spirv(shader_spirv)
 	pipeline = rd.compute_pipeline_create(shader)
-
+	
 	# Create our textures to manage our wave.
 	var tf: RDTextureFormat = RDTextureFormat.new()
 	tf.format = RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT
@@ -229,7 +234,7 @@ func _initialize_compute_code(init_with_texture_size: Vector2i) -> void:
 		texture_rds[i] = rd.texture_create(tf, RDTextureView.new(), [])
 
 		# Make sure our textures are cleared.
-		rd.texture_clear(texture_rds[i], Color(0, 0, 0, 0), 0, 1, 0, 1)
+		rd.texture_clear(texture_rds[i], Color(127, 127, 127, 0), 0, 1, 0, 1)
 
 	# Ensure all 3 textures have been initialized before creating the uniform sets.
 	for i in 3:
@@ -248,7 +253,6 @@ func _initialize_compute_code(init_with_texture_size: Vector2i) -> void:
 	buffer_uniform.add_id(buffer_rds[0])
 	buffer_sets[0] = rd.uniform_set_create([buffer_uniform], shader, 3)
 
-
 func _render_process(with_next_texture: int, wave_point: Vector4, wave_velocity: Vector2, tex_size: Vector2i, p_damp: float) -> void:
 	# We don't have structures (yet) so we need to build our push constant
 	# "the hard way"...
@@ -258,9 +262,10 @@ func _render_process(with_next_texture: int, wave_point: Vector4, wave_velocity:
 	push_constant.push_back(wave_point.z)
 	push_constant.push_back(wave_point.w)
 
-	push_constant.push_back(wave_velocity.x)
+	push_constant.push_back(wave_velocity.x) #127 is the "0", since rgb stores 0-255 and velocity is stored in rgb in shader
 	push_constant.push_back(wave_velocity.y)
 
+	
 	push_constant.push_back(tex_size.x)
 	push_constant.push_back(tex_size.y)
 	push_constant.push_back(p_damp)

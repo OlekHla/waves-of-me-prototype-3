@@ -1,9 +1,9 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1798398016
+::res://::1798590671
 icon.svg::CompressedTexture2D::5140052303155257081::1798208696::1798208696::1::::<><><>0<>0<>b65c8dcfe5e87d161969a897736fe4f5<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 LICENSE.md::TextFile::-1::1798208696::0::1::::<><><>0<>0<><>::
 main.gd::GDScript::7189873134897431679::1798208696::0::1::::<>Node3D<><>0<>0<><>::
-main.tscn::PackedScene::113414371439097537::1798398016::0::1::::<><><>0<>0<><>::uid://dao3fpbygt47t::::res://main.gd<>uid://d2kcjom6jqbtc::::res://assets/polyhaven/industrial_sunset_puresky_2k.hdr<>uid://cihf5g1mykew5::::res://water_plane/water_plane.tscn<>uid://bt5uhhmsxpoy0::::res://instances/neco.tscn<>uid://dgodpt16i400s::::res://addons/floatable_body/fluid_area_3d.gd
+main.tscn::PackedScene::113414371439097537::1798590671::0::1::::<><><>0<>0<><>::uid://dao3fpbygt47t::::res://main.gd<>uid://d2kcjom6jqbtc::::res://assets/polyhaven/industrial_sunset_puresky_2k.hdr<>uid://cihf5g1mykew5::::res://water_plane/water_plane.tscn<>uid://bt5uhhmsxpoy0::::res://instances/neco.tscn<>uid://dgodpt16i400s::::res://addons/floatable_body/fluid_area_3d.gd
 README.md::TextFile::-1::1798208696::0::1::::<><><>0<>0<><>::
 ::res://addons/::1798208736
 ::res://addons/floatable_body/::1798208736
@@ -20,8 +20,8 @@ plugin.gd::GDScript::5703357357004621515::1798208736::0::1::::<>EditorPlugin<><>
 ::res://assets/::1798208696
 ::res://assets/polyhaven/::1798208696
 industrial_sunset_puresky_2k.hdr::CompressedTexture2D::9075142868263163132::1798208696::1798208696::1::::<><><>0<>0<>1a145e7e16927731c8d0f7c09fb302e2<>res://.godot/imported/industrial_sunset_puresky_2k.hdr-2273dddf6859dd4da64c4a85b4589512.ctex::
-::res://instances/::1798208816
-neco.tscn::PackedScene::3783167272900457129::1798208816::0::1::::<><><>0<>0<><>::uid://ch8iy5mmfp8c6::::res://addons/floatable_body/floatable_body_3d.gd
+::res://instances/::1798590203
+neco.tscn::PackedScene::3783167272900457129::1798590203::0::1::::<><><>0<>0<><>::uid://ch8iy5mmfp8c6::::res://addons/floatable_body/floatable_body_3d.gd
 ::res://models/::1798208772
 ::res://models/placeholders/::1798208779
 DropDebug.tscn::PackedScene::3643574133859356425::1798208772::0::1::::<><><>0<>0<><>::uid://buvkrdalakk7c::::res://Materials/Placeholders/water_active.tres<>uid://cmxyiyrm58wg1::::res://Materials/Placeholders/water_rest.tres
@@ -30,8 +30,8 @@ NECORIG_4sketchfab.blend::PackedScene::4500644340284114738::1798208772::17982087
 Neco-Arc_Remake-1.png::CompressedTexture2D::3912994991201152527::1798208772::1798208774::1::::<><><>0<>0<>c1786e19e9ec0b9033d60546bd278bbb<>res://.godot/imported/Neco-Arc_Remake-1.png-3096cdb2e45ba4a47a706c853de8bcaa.ctex::
 ::res://models/textures/::1798208774
 Neco-Arc_Remake-1.png::CompressedTexture2D::5489359545779698456::1798208772::1798208774::1::::<><><>0<>0<>83746fcc084764e9d280c4b58f6f10d3<>res://.godot/imported/Neco-Arc_Remake-1.png-4c63ad6be6ce34d8debddd7183539902.s3tc.ctex::
-::res://water_plane/::1798398066
-water_compute.glsl::RDShaderFile::5692113445796011445::1798398066::1798398067::1::::<><><>0<>0<>f186e8155d02734bd06d19cb53775b77<>res://.godot/imported/water_compute.glsl-c7fe8f11197ba28412c4cdf6f7a9a21b.res::
-water_plane.gd::GDScript::4304853870456014471::1798398016::0::1::::<>Area3D<><>0<>0<><>::
-water_plane.tscn::PackedScene::5349160275432570090::1798378434::0::1::::<><><>0<>0<><>::uid://b2lkkxlht81rf::::res://water_plane/water_plane.gd<>uid://b17o6n615iaq0::::res://water_plane/water_shader.gdshader<>uid://d2kcjom6jqbtc::::res://assets/polyhaven/industrial_sunset_puresky_2k.hdr
-water_shader.gdshader::Shader::4278296835835853017::1798396588::0::1::::<><><>0<>0<><>::
+::res://water_plane/::1798590692
+water_compute.glsl::RDShaderFile::5692113445796011445::1798590692::1798590693::1::::<><><>0<>0<>f186e8155d02734bd06d19cb53775b77<>res://.godot/imported/water_compute.glsl-c7fe8f11197ba28412c4cdf6f7a9a21b.res::
+water_plane.gd::GDScript::4304853870456014471::1798590671::0::1::::<>Area3D<><>0<>0<><>::
+water_plane.tscn::PackedScene::5349160275432570090::1798568016::0::1::::<><><>0<>0<><>::uid://b2lkkxlht81rf::::res://water_plane/water_plane.gd<>uid://b17o6n615iaq0::::res://water_plane/water_shader.gdshader<>uid://d2kcjom6jqbtc::::res://assets/polyhaven/industrial_sunset_puresky_2k.hdr
+water_shader.gdshader::Shader::4278296835835853017::1798587971::0::1::::<><><>0<>0<><>::

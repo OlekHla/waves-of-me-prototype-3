@@ -18,16 +18,6 @@ void vertex() {
 }
 
 void fragment() {
-	float f1 = texture(effect_texture, UV).a;
-	float f2 = texture(effect_texture, uv_tangent).a;
-	float f3 = texture(effect_texture, uv_binormal).a;
-
-	vec3 tangent = normalize(vec3(1.0, 0.0, f2 - f1));
-	vec3 binormal = normalize(vec3(0.0, 1.0, f3 - f1));
-	NORMAL_MAP = normalize(cross(binormal, tangent)) * 0.5 + 0.5;
-
-	ALBEDO = albedo.rgb;
-	METALLIC = metalic;
-	ROUGHNESS = roughness;
-	SPECULAR = 0.5;
+	
+	ALBEDO = texture(effect_texture, UV).rgb * 0.01f;
 }
