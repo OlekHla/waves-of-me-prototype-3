@@ -132,7 +132,8 @@ func _process(delta: float) -> void:
 			var y := bytes.decode_u32(offset + 4)
 
 			var pixel_velocity := Vector3(bytes.decode_float(offset + 16), bytes.decode_float(offset + 20), bytes.decode_float(offset + 24))
-			pixel_velocity -= Vector3(127, 0, 127)
+			#print(pixel_velocity)
+			pixel_velocity /= 10
 			#Subtracting half of the surface size because 0,0 of texture is -size.x/2,-size.y/2 of surface (cuz 0,0 of surface is in the center)
 			var world_position: Vector3 = position + Vector3((surface_size.x / texture_size.x) * x, 0, (surface_size.y / texture_size.y) * y) - Vector3(surface_size.x/2, 0, surface_size.y/2)
 			physics_query_params.position = world_position

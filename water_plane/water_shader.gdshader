@@ -19,5 +19,5 @@ void vertex() {
 
 void fragment() {
 	
-	ALBEDO = texture(effect_texture, UV).rgb * 0.01f;
+	ALBEDO = texture(effect_texture, UV).rgb * 0.0001f;
 }
