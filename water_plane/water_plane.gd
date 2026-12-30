@@ -100,7 +100,7 @@ func _check_mouse_pos() -> void:
 		add_wave_point.y = clamp(pos.z / 5.0, -0.5, 0.5) * texture_size.y + 0.5 * texture_size.y
 		# We have w left over so we use it to indicate mouse is over our water plane.
 		add_wave_point.w = 1.0
-		add_wave_velocity.x = clamp(mouse_pos.x - previous_mouse_pos.x, -terminal_velocity, terminal_velocity) * 1000
+		add_wave_velocity.x = clamp(mouse_pos.x - previous_mouse_pos.x, -terminal_velocity, terminal_velocity) * 1000 #We gotta circle back to this because flat out multiplying by a thousand feels very wrong (but otherwise waves don't properly spread, so I'm guessing we'd need to lower the damp?)
 		add_wave_velocity.y = clamp(mouse_pos.y - previous_mouse_pos.y, -terminal_velocity, terminal_velocity) * 1000
 		previous_mouse_pos = mouse_pos
 	else:
@@ -132,15 +132,14 @@ func _process(delta: float) -> void:
 			var y := bytes.decode_u32(offset + 4)
 
 			var pixel_velocity := Vector3(bytes.decode_float(offset + 16), bytes.decode_float(offset + 20), bytes.decode_float(offset + 24))
-			
 			pixel_velocity -= Vector3(127, 0, 127)
+			#Subtracting half of the surface size because 0,0 of texture is -size.x/2,-size.y/2 of surface (cuz 0,0 of surface is in the center)
 			var world_position: Vector3 = position + Vector3((surface_size.x / texture_size.x) * x, 0, (surface_size.y / texture_size.y) * y) - Vector3(surface_size.x/2, 0, surface_size.y/2)
 			physics_query_params.position = world_position
 			var result := space_state.intersect_point(physics_query_params)
 			if(!result.is_empty()):
 				for target in result:
 					#Diving by (texture_size / surface_size) cuz otherwise with higher densities (higher pixel res on smaller seas) the velocity would stack and reach absurd values
-					#target.collider.apply_force(pixel_velocity / (texture_size.x / surface_size.x), world_position - target.collider.position)
 					target.collider.apply_impulse(pixel_velocity / (texture_size.x / surface_size.x), world_position - target.collider.position)
 	
 	# If tool is enabled, ignore mouse input.

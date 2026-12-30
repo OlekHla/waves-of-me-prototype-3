@@ -42,13 +42,12 @@ vec3 velocityTransfer(vec4 v, ivec2 positionOffset, ivec2 pixelPosition) {
 	if (length(horizontal_velocity) == 0 || length(pixelPosition) == 0) {
 		return vec3(0,velocity.y,0);
 	}
-	float angle = dot(normalize(horizontal_velocity), normalize(positionOffset * -1)); //dot(normalize(pixelPosition + positionOffset + horizontal_velocity), normalize(pixelPosition));
-	//Pushed away or towards the origin point (the one that we're borrowing velocity from) depending on whether the velocity direction is towards or against us
-	//And the strength of the borrowed velocity scales with the angle (the more parallel it is, the higher the influence and vice versa. Perpendicular pixels are influenced only indirectly by their neighbor pixels)
+	float angle = dot(normalize(horizontal_velocity), normalize(positionOffset * -1)); //Velocity transfer fall-off depending on the angle
 
-	if (angle < 0) { //.95 //0
+	if (angle < 0) {
 		return vec3(0,0,0);
-		angle /= 2; //arbitrarily reducing the velocity passover if the node is of opposite direction (so propagation occurs more in direction of the impulse)
+		angle /= 2; //Originally wanted to simulate not only the push, but also the pull created by moving water... But in the end turns out that I don't understand the topic sufficiently and this just caused endless amplification of velocities :p
+		//The current implementation works well enough, so I guess that's fine? (the angle/2 code never runs because of the return btw, just to make it clear)
 	}
 	vec2 calculated_velocity = normalize(-positionOffset) * angle * length(horizontal_velocity) / 2;
 	return vec3(calculated_velocity.x, velocity.y * angle, calculated_velocity.y);
@@ -85,13 +84,9 @@ void main() {
 	float new_v = 2.0 * current_v.a - previous_v.a + 0.25 * (up_v.a + down_v.a + left_v.a + right_v.a - 4.0 * current_v.a);
 	new_v = new_v - (params.damp * new_v * 0.001);
 
-
-
-	vec3 velocity = rgbaToVelocity(current_v) + (velocityTransfer(up_v, ivec2(0,-1), uv) + velocityTransfer(upright_v, ivec2(1,-1), uv) + velocityTransfer(upleft_v, ivec2(-1,-1), uv) + velocityTransfer(downright_v, ivec2(1,1), uv) + velocityTransfer(downleft_v, ivec2(-1,1), uv) + velocityTransfer(down_v, ivec2(0,1), uv) + velocityTransfer(left_v, ivec2(-1,0), uv) + velocityTransfer(right_v, ivec2(1,0), uv));//rgbaToVelocity(current_v) + (rgbaToVelocity(up_v) + rgbaToVelocity(down_v) + rgbaToVelocity(left_v) + rgbaToVelocity(right_v))/4;
-	velocity /= 2;
-	//(velocityTransfer(up_v, ivec2(0,-1), uv) + velocityTransfer(down_v, ivec2(0,1), uv) + velocityTransfer(left_v, ivec2(-1,0), uv) + velocityTransfer(right_v, ivec2(1,0), uv))/5;
-	//velocityTransfer(down_v, ivec2(0,1), uv) + velocityTransfer(right_v, ivec2(1,0), uv);
-	//velocityTransfer(down_v, ivec2(0,1), uv) + velocityTransfer(up_v, ivec2(0,-1), uv); //
+	vec3 velocity = rgbaToVelocity(current_v) + (velocityTransfer(up_v, ivec2(0,-1), uv) + velocityTransfer(upright_v, ivec2(1,-1), uv) + velocityTransfer(upleft_v, ivec2(-1,-1), uv) + velocityTransfer(downright_v, ivec2(1,1), uv) + velocityTransfer(downleft_v, ivec2(-1,1), uv) + velocityTransfer(down_v, ivec2(0,1), uv) + velocityTransfer(left_v, ivec2(-1,0), uv) + velocityTransfer(right_v, ivec2(1,0), uv));
+	velocity /= 2; //I feel like this should be higher, considering how many pixels are borrowing velocity from one single pixel, but if I raise it then bad things happen and also this seems to be fine somehow?
+	//Please someone revise this logic just to be safe...
 
 	if (params.add_wave_point.z > 0.0 && uv.x == floor(params.add_wave_point.x) && uv.y == floor(params.add_wave_point.y)) {
 		new_v = params.add_wave_point.z;
@@ -99,13 +94,12 @@ void main() {
 	}
 	velocity = velocity - (params.damp * velocity * 0.01);
 
-	if (length(velocity) > 25) {
+	if (length(velocity) > .25) {
 		uint i = atomicAdd(hit_buffer.count, 1u);
 		hit_buffer.hits[i].position = uvec2(uv);
 		hit_buffer.hits[i].velocity = velocity;
 	}
 
-	velocity.y = 0; //TEMPORARY!!!
 	velocity = velocityToRgb(velocity);
 	vec4 result = vec4(velocity.x, velocity.y, velocity.z, new_v);
 
