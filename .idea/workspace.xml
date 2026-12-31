@@ -4,50 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0f0bd3b-0ea4-4e6f-af70-c402e6e2a55d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.godot/editor/main.gd-folding-daa4015e0f545c0a8834ef10f8cd9b2e.cfg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.godot/shader_cache/SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/4834df7c5bfb44b5f7b3eb80d23e269827c6282a.vulkan.cache" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.godot/shader_cache/SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/57889859976456394433d331ba3331942cd6e745.vulkan.cache" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.godot/shader_cache/SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/5af7f141ed4f6ac43e738b73db2209d3f3f9e067.vulkan.cache" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.godot/shader_cache/SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/c0c947755b58416c8449b0546c157ea58a99e5d2.vulkan.cache" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.godot/shader_cache/SceneForwardClusteredShaderRD/cdfe2a8d86deff48154b1cd0d6e857301f5e37f0d8930754f63ff9c2c85045a6/fd620ffd3be628ac1609948cd729f68b225ca747.vulkan.cache" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/indexLayout.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/GdSdk.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/projectSettingsUpdater.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes/shelved.patch" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes/uid_cache.bin" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/water_plane/buoyancy_sensor3d.gd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/water_plane/buoyancy_sensor3d.gd.uid" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/water_plane/buoyant_body3d.gd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/water_plane/buoyant_body3d.gd.uid" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/create_recent.Node" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/create_recent.Node" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/editor_layout.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/editor_layout.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/filesystem_cache10" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/filesystem_cache10" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/filesystem_update4" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/filesystem_update4" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/main.tscn-editstate-3070c538c03ee49b7677ff960a3f5195.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/main.tscn-editstate-3070c538c03ee49b7677ff960a3f5195.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/main.tscn-folding-3070c538c03ee49b7677ff960a3f5195.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/main.tscn-folding-3070c538c03ee49b7677ff960a3f5195.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/neco.tscn-editstate-21aae0201c56a998f3520f6dfd17215e.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/neco.tscn-editstate-21aae0201c56a998f3520f6dfd17215e.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/neco.tscn-folding-21aae0201c56a998f3520f6dfd17215e.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/neco.tscn-folding-21aae0201c56a998f3520f6dfd17215e.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/project_metadata.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/project_metadata.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/script_editor_cache.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/script_editor_cache.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/water_plane.tscn-editstate-dd9bcee4372d18c897e8c4fdae93cd7f.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/water_plane.tscn-editstate-dd9bcee4372d18c897e8c4fdae93cd7f.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/editor/water_plane.tscn-folding-dd9bcee4372d18c897e8c4fdae93cd7f.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/editor/water_plane.tscn-folding-dd9bcee4372d18c897e8c4fdae93cd7f.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/global_script_class_cache.cfg" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/global_script_class_cache.cfg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/imported/water_compute.glsl-c7fe8f11197ba28412c4cdf6f7a9a21b.md5" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/imported/water_compute.glsl-c7fe8f11197ba28412c4cdf6f7a9a21b.md5" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/imported/water_compute.glsl-c7fe8f11197ba28412c4cdf6f7a9a21b.res" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/imported/water_compute.glsl-c7fe8f11197ba28412c4cdf6f7a9a21b.res" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/mono/metadata/ide_messaging_meta.txt" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/mono/metadata/ide_messaging_meta.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.godot/uid_cache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.godot/uid_cache.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/instances/neco.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/instances/neco.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.gd" beforeDir="false" afterPath="$PROJECT_DIR$/main.gd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/main.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/water_plane/water_compute.glsl" beforeDir="false" afterPath="$PROJECT_DIR$/water_plane/water_compute.glsl" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/water_plane/water_plane.gd" beforeDir="false" afterPath="$PROJECT_DIR$/water_plane/water_plane.gd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/water_plane/water_plane.tscn" beforeDir="false" afterPath="$PROJECT_DIR$/water_plane/water_plane.tscn" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/water_plane/water_shader.gdshader" beforeDir="false" afterPath="$PROJECT_DIR$/water_plane/water_shader.gdshader" afterDir="false" />
-    </list>
+    <list default="true" id="a0f0bd3b-0ea4-4e6f-af70-c402e6e2a55d" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -80,25 +37,25 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Executable.Player.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/home/huragan/dev/godot/waves-of-me-prototype-3",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.build.godotPlugin",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Executable.Player.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;texture__sampling__test&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/huragan/dev/godot/waves-of-me-prototype-3&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.build.godotPlugin&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected=".NET Executable.Player">
     <configuration name="Debug GDScript (Running session)" type="GDSCRIPT_DEBUG_RUN_CONFIGURATION" factoryName="GdScriptRunFactory">
       <option name="json" value="{&#10;  // Launch: &quot;Launch a new instance of the game&quot;,&#10;  // Attach: &quot;Attach to an already running game, which was started from the Godot Editor&quot;&#10;  &quot;request&quot; : &quot;Attach&quot;,&#10;  &quot;debugServer&quot; : 6006, // port should match the Debug Adapter port in the Godot Editor project settings.&#10;  &quot;scene&quot; : &quot;main&quot;, // main, current, res://path/to/file.tscn&#10;  &#10;  // &quot;playArgs&quot; : [ &quot;--editor&quot; ], // debugging a tool script&#10;  // &quot;playArgs&quot;: [&quot;--debug-collisions&quot;,&quot;--debug-navigation&quot;], // different options&#10;  &#10;  // one click deploy and debug via Godot Editor:&#10;  // &quot;platform&quot;: &quot;Android&quot;, // including Android, iOS, Web and W4 consoles&#10;  // &quot;device&quot;: &quot;0&quot;, // index of the device of a &quot;platform&quot; type&#10;}" />
@@ -162,7 +119,7 @@
       <workItem from="1798640007425" duration="4200000" />
       <workItem from="1798673612922" duration="2027000" />
       <workItem from="1798675748355" duration="4106000" />
-      <workItem from="1798710985855" duration="5637000" />
+      <workItem from="1798710985855" duration="5848000" />
     </task>
     <servers />
   </component>
