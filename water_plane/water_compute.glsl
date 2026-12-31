@@ -29,11 +29,11 @@ layout(push_constant, std430) uniform Params {
 } params;
 
 vec3 rgbaToVelocity(vec4 rgba) {
-	return vec3(rgba.r - 127, rgba.g - 127, rgba.b - 127);
+	return vec3(rgba.r - 0.5, rgba.g - 0.5, rgba.b - 0.5);
 }
 
 vec3 velocityToRgb(vec3 velocity) {
-	return vec3(velocity.x + 127, velocity.y + 127, velocity.z + 127);
+	return vec3(velocity.x + 0.5, velocity.y + 0.5, velocity.z + 0.5);
 }
 
 vec3 velocityTransfer(vec4 v, ivec2 positionOffset, ivec2 pixelPosition) {

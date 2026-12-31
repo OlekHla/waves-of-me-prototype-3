@@ -1,4 +1,6 @@
 res://main.tscn
 res://water_plane/water_shader.gdshader
 res://water_plane/water_plane.gd
+res://water_plane/buoyant_body3d.gd
 res://instances/neco.tscn
+res://water_plane/water_plane.tscn

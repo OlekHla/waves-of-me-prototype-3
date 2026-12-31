@@ -1,5 +1,4 @@
-
-extends Area3D
+class_name WaterPlaneArea3D extends Area3D
 
 ############################################################################
 # Water ripple effect shader - Bastiaan Olij
@@ -17,15 +16,18 @@ extends Area3D
 # If someone knows if the original author ever published a paper I could
 # quote, please let me know :)
 
-@export var rain_size: float = 0#3.0
 @export var mouse_size: float = 5.0
 @export var texture_size: Vector2i = Vector2i(512, 512)
 @export var surface_size: Vector2 = Vector2(5, 5) #Real in-world size of the surface (you can measure with the ruler tool or collisionshapes)
 @export_range(1.0, 10.0, 0.1) var damp: float = 1.0
 @export var terminal_velocity: float = 10000
 
-var t := 0.0
-var max_t := 0.1
+# the height and velocity of the fluid are expressed as RGBA colors
+# the alpha value of the color is mapped from 0, to `max_surface_height` at max
+@export var max_surface_height: float = 5
+# and likewise for RGB, for XYZ, but instead mapped from `-max_surface_flow_velocity` to `max_surface_flow_velocity`,
+# with 0 in the middle, for each of the axes.
+@export var max_surface_flow_velocity: float = 90
 
 var texture: Texture2DRD
 var next_texture: int = 0
@@ -109,58 +111,15 @@ func _check_mouse_pos() -> void:
 		add_wave_point.w = 0.0
 		add_wave_velocity = Vector2(0,0)
 
-
-var asdfg = 10
 func _process(delta: float) -> void:
-	asdfg -= 1
-	if(asdfg <= 0):
-		asdfg = 60
-		var bytes: PackedByteArray = rd.buffer_get_data(buffer_rds[0])
-		if bytes.size() < 8:
-			push_error("Hit buffer response is too small")
-			return
-
-		var reported_count: int = bytes.decode_u32(0)
-		
-		var space_state := world_3d.direct_space_state
-		for i in range(reported_count):
-			var offset := 16 + i * 32
-			if offset + 8 > bytes.size():
-				push_error( str(offset + 8) + " Hit buffer data is overflowing (how tf???)")
-				break
-			var x := bytes.decode_u32(offset)
-			var y := bytes.decode_u32(offset + 4)
-
-			var pixel_velocity := Vector3(bytes.decode_float(offset + 16), bytes.decode_float(offset + 20), bytes.decode_float(offset + 24))
-			#print(pixel_velocity)
-			pixel_velocity /= 10
-			#Subtracting half of the surface size because 0,0 of texture is -size.x/2,-size.y/2 of surface (cuz 0,0 of surface is in the center)
-			var world_position: Vector3 = position + Vector3((surface_size.x / texture_size.x) * x, 0, (surface_size.y / texture_size.y) * y) - Vector3(surface_size.x/2, 0, surface_size.y/2)
-			physics_query_params.position = world_position
-			var result := space_state.intersect_point(physics_query_params)
-			if(!result.is_empty()):
-				for target in result:
-					#Diving by (texture_size / surface_size) cuz otherwise with higher densities (higher pixel res on smaller seas) the velocity would stack and reach absurd values
-					target.collider.apply_impulse(pixel_velocity / (texture_size.x / surface_size.x), world_position - target.collider.position)
-	
 	# If tool is enabled, ignore mouse input.
 	if Engine.is_editor_hint():
 		add_wave_point.w = 0.0
 	else:
 		# Check where our mouse intersects our area, can change if things move.
 		_check_mouse_pos()
-
-	# If we're not using the mouse, animate water drops, we (ab)used our W for this.
-	if add_wave_point.w == 0.0:
-		t += delta
-		if t > max_t:
-			t = 0
-			add_wave_point.x = randi_range(0, texture_size.x)
-			add_wave_point.y = randi_range(0, texture_size.y)
-			add_wave_point.z = rain_size
-		else:
-			add_wave_point.z = 0.0
-	else:
+		
+	if add_wave_point.w != 0.0:
 		add_wave_point.z = mouse_size if mouse_pressed else 0.0
 
 	# Increase our next texture index.
@@ -178,6 +137,33 @@ func _process(delta: float) -> void:
 	# but we sent add_wave_point as it may be modified while process runs in parallel.
 	RenderingServer.call_on_render_thread(_render_process.bind(next_texture, add_wave_point, add_wave_velocity, texture_size, damp))
 
+func _sample_texture(pos: Vector3) -> Color:
+	var img: Image = texture.get_image()
+	var size := img.get_size()
+	var coords := Vector2(pos.x, pos.z)
+ 
+	# map the position to the water surface
+	coords += surface_size / 2.0
+	coords *= Vector2(texture_size) / surface_size
+	
+	if (coords.x < 0 or coords.x >= size.x or coords.y < 0 or coords.y >= size.y):
+		return Color(0.5, 0.0, 0.5, 0.0)
+	
+	return img.get_pixel(int(coords.x), int(coords.y))
+
+func _get_surface_flow_velocity_from_color(col: Color) -> Vector3:
+	# TODO: we forcibly override the Y axis of the velocity, cuz the shader generates weird values  
+	return Vector3(col.r - 0.5, 0, col.b - 0.5) * max_surface_flow_velocity
+	
+func _get_surface_height_from_color(col: Color) -> float:
+	return col.a * max_surface_height
+	
+func get_surface_height_at(pos: Vector3) -> float:
+	return _get_surface_height_from_color(_sample_texture(pos))
+
+func get_depth_at(pos: Vector3) -> float:
+	return pos.y - get_surface_height_at(pos)
+	
 ###############################################################################
 # Everything after this point is designed to run on our rendering thread.
 
@@ -226,7 +212,9 @@ func _initialize_compute_code(init_with_texture_size: Vector2i) -> void:
 	tf.usage_bits = (
 			RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT |
 			RenderingDevice.TEXTURE_USAGE_STORAGE_BIT |
+			RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT |
 			RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT
+
 		)
 
 	for i in 3:
@@ -234,7 +222,7 @@ func _initialize_compute_code(init_with_texture_size: Vector2i) -> void:
 		texture_rds[i] = rd.texture_create(tf, RDTextureView.new(), [])
 
 		# Make sure our textures are cleared.
-		rd.texture_clear(texture_rds[i], Color(127, 127, 127, 0), 0, 1, 0, 1)
+		rd.texture_clear(texture_rds[i], Color(0.5, 0.0, 0.5, 0.0), 0, 1, 0, 1)
 
 	# Ensure all 3 textures have been initialized before creating the uniform sets.
 	for i in 3:

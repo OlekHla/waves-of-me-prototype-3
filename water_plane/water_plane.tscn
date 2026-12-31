@@ -18,6 +18,7 @@ shader_parameter/effect_texture_size = Vector2(0, 0)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wl5mm"]
 size = Vector2(5, 5)
+subdivide_width = 100
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gvcbg"]
 size = Vector3(5, 0.01, 5)

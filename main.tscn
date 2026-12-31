@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://d2kcjom6jqbtc" path="res://assets/polyhaven/industrial_sunset_puresky_2k.hdr" id="2_g2q6b"]
 [ext_resource type="PackedScene" uid="uid://cihf5g1mykew5" path="res://water_plane/water_plane.tscn" id="2_k1nfp"]
 [ext_resource type="PackedScene" uid="uid://bt5uhhmsxpoy0" path="res://instances/neco.tscn" id="3_lquwl"]
-[ext_resource type="Script" uid="uid://dgodpt16i400s" path="res://addons/floatable_body/fluid_area_3d.gd" id="4_1bvp3"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_obhcg"]
 panorama = ExtResource("2_g2q6b")
@@ -17,9 +16,6 @@ background_mode = 2
 sky = SubResource("Sky_s1sgk")
 tonemap_mode = 4
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ssrhv"]
-size = Vector3(5, 5, 5)
-
 [node name="Main" type="Node3D" unique_id=74966649]
 script = ExtResource("1_yvrvl")
 
@@ -31,26 +27,16 @@ shadow_enabled = true
 environment = SubResource("Environment_5dv8s")
 
 [node name="neco" parent="." unique_id=2007742880 instance=ExtResource("3_lquwl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19387543, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.806, 0)
 
 [node name="WaterPlane" parent="." unique_id=1304668180 instance=ExtResource("2_k1nfp")]
 damp = 1.0
-
-[node name="FluidArea3D" type="Area3D" parent="WaterPlane" unique_id=663615934]
-collision_mask = 5
-script = ExtResource("4_1bvp3")
-density = 10000.0
-metadata/_custom_type_script = "uid://dgodpt16i400s"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterPlane/FluidArea3D" unique_id=2045390765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4924767, 0)
-shape = SubResource("BoxShape3D_ssrhv")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1978179594]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.483, 0)
 
 [node name="Camera3D2" type="Camera3D" parent="." unique_id=1861413060]
-transform = Transform3D(0.900266, -0.142464, 0.41137, -0.113954, 0.834877, 0.538512, -0.420162, -0.531681, 0.735377, 1.55343, 1.1434, 2.431)
+transform = Transform3D(0.90026575, -0.14246316, 0.41137066, -0.11395397, 0.8348768, 0.5385121, -0.4201619, -0.5316813, 0.7353768, 2.9195585, 2.5988035, 4.5384517)
 
 [node name="Container" type="VBoxContainer" parent="." unique_id=1091852081]
 offset_left = 24.0
@@ -62,22 +48,6 @@ offset_bottom = 109.0
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Rotate"
-
-[node name="RainSize" type="HBoxContainer" parent="Container" unique_id=2119503016]
-layout_mode = 2
-
-[node name="HSlider" type="HSlider" parent="Container/RainSize" unique_id=280559849]
-custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
-min_value = 1.0
-max_value = 10.0
-step = 0.1
-value = 1.0
-
-[node name="Label" type="Label" parent="Container/RainSize" unique_id=119558446]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Rain size"
 
 [node name="MouseSize" type="HBoxContainer" parent="Container" unique_id=1258308998]
 layout_mode = 2
@@ -95,5 +65,4 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Mouse size"
 
-[connection signal="value_changed" from="Container/RainSize/HSlider" to="." method="_on_rain_size_changed"]
 [connection signal="value_changed" from="Container/MouseSize/HSlider" to="." method="_on_mouse_size_changed"]
